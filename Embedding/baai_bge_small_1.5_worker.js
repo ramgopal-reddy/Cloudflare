@@ -1,3 +1,5 @@
+
+export default {
   async fetch(request, env) {
 
     if (request.method !== "POST") {
@@ -25,7 +27,7 @@
     }
 
     try {
-      const result = await env.AI.run(    // Bind the keyword AI with Cloudflare worker
+      const result = await env.AI.run(    // Bind the keyword AI in Cloudflare worker
         "@cf/baai/bge-small-en-v1.5",
         { text: [body.text] }
       );
